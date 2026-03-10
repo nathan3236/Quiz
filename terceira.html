@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="perguntas.css">
+    
+    <title>Terceirapergunta</title>
+</head>
+ <script>
+      var acertos = sessionStorage.getItem("acertos");
+        var acertosTotal = 0;
+        var tempo = 0;
+    function quiz(num){
+        switch(num) {
+            case "2":
+                alert("resposta certa!");
+                acertosTotal = parseInt(acertos) + 1;
+                acertos = acertosTotal;
+                sessionStorage.setItem("acertos", acertos);
+            break
+            default:
+                alert("resposta errada!")
+        }
+        window.location.href="quarta.html"
+        
+    }
+    function formatarTempo(tempo) {
+        let horas = Math.floor(tempo / 3600);
+        let minutos = Math.floor((tempo % 3600) / 60);
+        let segundos = tempo % 60;
+        return `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+    }
+     function cronometro(){
+        tempo++;
+        document.getElementById('display').innerText = formatarTempo(tempo);
+
+    
+    setInterval(cronometro, 1000); // Atualiza a cada 1 segundo [2]
+     if (tempo >=15) {
+        alert("Seu tempo acabou")
+        tempo = 0
+        sessionStorage.setItem('varPontos', pontos);
+        window.location.href = "quarta.html"
+
+     }
+    }
+     setInterval(cronometro, 1000); // Atualiza a cada 1 segundo [2]
+
+
+</script>
+<body>
+
+    <h1>Quiz</h1>
+   
+    
+    <table>
+         <tr><td>  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI9CTglFF4y6IGE1YpfZV73HlEw8w3REfFxQ&s" alt=""></td></tr>
+    <tr><h2><td> 3.Qual animal é conhecido como o “rei da selva”?</tr></td></h2></div>
+    <tr><td id="1" onclick="quiz('1')">Tigre</td></tr>
+    <tr><td id="2" onclick="quiz('2')">Leão</td></tr>
+    <tr><td id="3" onclick="quiz('3')">Leopardo</td></tr>
+    <tr><td id="4" onclick="quiz('4')">Urso</td></tr>
+     <td colspan="2">
+            <p id="display">00:00:00</p>
+    </td>
+    </table>
+    </div>
+    
+
+    
+    
+
+
+    
+
+</body>
+</html>
